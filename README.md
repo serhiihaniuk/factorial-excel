@@ -15,7 +15,7 @@ I approached this task the same way I approach my everyday work. AI assisted wit
 3. **Manual verification (~20 min)** - Sideloaded in Excel Online, made sure every requirement and every optional feature was implemented properly, fixed errors.
 4. **Code review and refactoring (~1.5 hrs)** - Reviewed every file and function manually, refactored project to fully match my vision.
 
-All core requirements and all 5 optional features are implemented:
+### All core requirements and all 5 optional features are implemented:
 
 - Task pane with row/column toggle that recalculates the workbook
 - Setting survives page reload, saved per document via Office.Settings (not localStorage)
@@ -23,7 +23,7 @@ All core requirements and all 5 optional features are implemented:
 - BigInt precision up to N=500
 - Web Worker offloading
 
-Beyond the spec:
+### Beyond the spec:
 
 - Cache persisted in IndexedDB from Worker, hydrated on load (survives page reload)
 - Deferred cache warm-up (0!-49! pre-computed non-blocking via setTimeout)
