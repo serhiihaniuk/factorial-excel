@@ -41,7 +41,7 @@ TypeScript strict mode as a shift-left strategy: branded types enforce validatio
 
 State management via Zustand - minimal, no boilerplate, exposes `getState()` for synchronous reads from the custom function outside the React tree. Custom storage adapter allowed seamless sync between Zustand store and Office.Settings framework.
 
-![Demo](./assets/demo.gif)
+![Demo](./assets/factorial_demo.gif)
 
 ## Project Structure
 
