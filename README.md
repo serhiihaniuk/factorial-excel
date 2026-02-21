@@ -41,6 +41,8 @@ TypeScript strict mode as a shift-left strategy: branded types enforce validatio
 
 State management via Zustand - minimal, no boilerplate, exposes `getState()` for synchronous reads from the custom function outside the React tree. Custom storage adapter allowed seamless sync between Zustand store and Office.Settings framework.
 
+![Demo](./assets/demo.gif)
+
 ## Project Structure
 
 ```
@@ -60,8 +62,8 @@ src/
 │   ├── factorial-compute/              # Orchestration layer: wires pure modules into Excel
 │   │   ├── model/
 │   │   │   ├── factorial.worker.ts     # Web Worker: connects math engine ↔ persistent storage
-│   │   │   ├── client.ts              # Promise-based Worker IPC with correlation IDs
-│   │   │   └── functions.ts           # TESTVELIXO.FACTORIALROW - validates, delegates, shapes spill range
+│   │   │   ├── client.ts               # Promise-based Worker IPC with correlation IDs
+│   │   │   └── functions.ts            # TESTVELIXO.FACTORIALROW - validates, delegates, shapes spill range
 │   │   └── index.ts
 │   ├── orientation-toggle/             # Row/Column toggle with workbook recalculation
 │   │   ├── ui/
@@ -93,8 +95,8 @@ src/
     │   │                               #    Typed IPC protocol (discriminated unions + runtime guards).
     │   │                               #    Generic IndexedDB persistence layer.
     │   │                               #    Framework-agnostic - no Office.js, no React, no Zustand.
-    │   ├── types.ts                    # WORKER_MESSAGE const, WorkerRequest/Response, type guards
-    │   ├── indexeddb.ts                # FactorialDB - typed IndexedDB wrapper with batch writes
+    │   ├── types.ts                    #    WORKER_MESSAGE const, WorkerRequest/Response, type guards
+    │   ├── indexeddb.ts                #    FactorialDB - typed IndexedDB wrapper with batch writes
     │   └── index.ts
     │
     └── types/                          # 📦 Standalone domain types & validators
