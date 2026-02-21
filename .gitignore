@@ -1,0 +1,23 @@
+node_modules/
+dist/
+*.js.map
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE / tooling
+*.swp
+*.swo
+.vscode/
+.claude/
+CLAUDE.md
+
+# Office Add-in dev certs
+*.crt
+*.key
+*.pem
+
+# Environment
+.env
+.env.local
