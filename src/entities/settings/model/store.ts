@@ -1,20 +1,19 @@
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
-import { ORIENTATION, isOrientation } from '@shared/types';
-import type { Orientation } from '@shared/types';
-import { officeStorage } from './office-storage';
+import { create } from "zustand";
+import { persist, createJSONStorage } from "zustand/middleware";
+import { ORIENTATION, isOrientation } from "@shared/types";
+import type { Orientation } from "@shared/types";
+import { officeStorage } from "./office-storage";
 
 interface SettingsState {
   orientation: Orientation;
   setOrientation: (orientation: Orientation) => void;
 }
 
-function isPersistedSettings(
-  value: unknown,
-): value is Partial<SettingsState> {
-  if (typeof value !== 'object' || value === null) return false;
+function isPersistedSettings(value: unknown): value is Partial<SettingsState> {
+  if (typeof value !== "object" || value === null) return false;
   const obj = value as Record<string, unknown>;
-  return !('orientation' in obj) || isOrientation(obj.orientation);
+
+  return "orientation" in obj && isOrientation(obj.orientation);
 }
 
 export const useSettingsStore = create<SettingsState>()(
@@ -24,7 +23,7 @@ export const useSettingsStore = create<SettingsState>()(
       setOrientation: (orientation: Orientation) => set({ orientation }),
     }),
     {
-      name: 'settings',
+      name: "settings",
       storage: createJSONStorage(() => officeStorage),
       merge: (persisted, current) => {
         if (!isPersistedSettings(persisted)) return current;

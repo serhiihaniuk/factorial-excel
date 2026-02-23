@@ -47,6 +47,33 @@ State management via Zustand - minimal, no boilerplate, exposes `getState()` for
 
 Testing via Vitest with co-located test files. Unit-heavy by design - architecture pushes business logic into pure modules with zero external dependencies. Worker IPC tested via FakeWorker, IndexedDB via fake-indexeddb. No automated E2E - Office.js custom functions require a live Excel host with no headless option if I understood it correctly.
 
+```
+User enters =TESTVELIXO.FACTORIALROW(5)
+  |
+  +- Validate: 0 <= N <= 500, integer -- fail -> #VALUE!
+  |
+  +- await settingsHydrated (guard against startup race)
+  |
+  +- getWorkerClient()
+  |    |
+  |    +- Worker available:
+  |    |    +- [Worker] await IndexedDB hydration (first call only)
+  |    |    +- [Worker] single-pass: cache hit or compute + cache
+  |    |    +- [Worker] write new values to IndexedDB (fire-and-forget)
+  |    |    +- [Worker] postMessage -> ["1","1","2","6","24","120"]
+  |    |
+  |    +- Worker unavailable:
+  |         +- [Main thread] computeFactorialRange(5) directly
+  |
+  +- Read orientation from Zustand store
+  |
+  +- Shape output:
+       ROW    -> [["1","1","2","6","24","120"]]           // 1x6
+       COLUMN -> [["1"],["1"],["2"],["6"],["24"],["120"]] // 6x1
+  |
+  +- Excel renders spill range
+  ```
+
 ## Project Structure
 
 ```
