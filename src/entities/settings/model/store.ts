@@ -13,7 +13,7 @@ function isPersistedSettings(value: unknown): value is Partial<SettingsState> {
   if (typeof value !== "object" || value === null) return false;
   const obj = value as Record<string, unknown>;
 
-  return "orientation" in obj && isOrientation(obj.orientation);
+  return !("orientation" in obj) || isOrientation(obj.orientation);
 }
 
 export const useSettingsStore = create<SettingsState>()(
