@@ -47,6 +47,8 @@ State management via Zustand - minimal, no boilerplate, exposes `getState()` for
 
 Testing via Vitest with co-located test files. Unit-heavy by design - architecture pushes business logic into pure modules with zero external dependencies. Worker IPC tested via FakeWorker, IndexedDB via fake-indexeddb. No automated E2E - Office.js custom functions require a live Excel host with no headless option if I understood it correctly.
 
+### Data flow
+
 ```
 User enters =TESTVELIXO.FACTORIALROW(5)
   |
