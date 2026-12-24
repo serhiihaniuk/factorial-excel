@@ -56,5 +56,10 @@
     "webpack": "^5.97.1",
     "webpack-cli": "^6.0.1",
     "webpack-dev-server": "^6.4.1"
+  },
+  "overrides": {
+    "html-loader": {
+      "parse5": "8.1.1"
+    }
   }
 }
